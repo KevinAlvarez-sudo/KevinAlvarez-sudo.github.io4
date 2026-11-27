@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="BS/css/bootstrap.min.css">
+    <title>Recetario | Inicio de sesión</title>
+</head>
+<body class="bg-light">
+    <header class="bg-success text-white p-3 text-center"><h1 class="h4 mb-0">Recetario</h1></header>
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-4">
+                    <h2 class="h4 text-center mb-3">Inicio de sesión</h2>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="usuario" class="form-label">Usuario</label>
+                            <input type="text" id="usuario" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clave" class="form-label">Contraseña</label>
+                            <input type="password" id="clave" class="form-control" required>
+                        </div>
+                        <button id="entrar" type="submit" class="btn btn-success w-100">Ingresar</button>
+                    </form>
+                    <p id="mensaje" role="status" class="text-center mt-3"></p>
+                    <hr>
+                    <p class="small">Cuentas de prueba de DummyJSON:</p>
+                    <button id="demoAdmin" class="btn btn-outline-success mb-2">Administrador</button>
+                    <button id="demoUsuario" class="btn btn-outline-success">Usuario final</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="text-center text-secondary small">Recetario · DummyJSON</footer>
+    <script src="js/login.js"></script>
+</body>
+</html>

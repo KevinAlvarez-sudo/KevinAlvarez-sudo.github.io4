@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../BS/css/bootstrap.min.css">
+    <title>Recetario | Administrador</title>
+</head>
+<body class="bg-light">
+    <header><nav class="navbar navbar-dark bg-success">
+        <div class="container gap-2">
+            <span class="navbar-brand">Recetario | Administrador</span>
+            <div class="d-flex align-items-center gap-2">
+                <span id="infoUsuario" class="text-white"></span>
+                <button class="btn btn-outline-light btn-sm" onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+        </div>
+    </nav></header>
+    <main id="contenido" class="container my-4" hidden>
+        <h1 class="h3 mb-4">Panel del administrador</h1>
+        <div class="row g-4">
+            <section class="col-lg-4">
+                <div class="card p-3">
+                    <h2 id="tituloForm" class="h5">Registrar receta</h2>
+                    <form id="formReceta">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input id="nombre" class="form-control mb-3" required>
+                        <label for="categoria" class="form-label">Categorías (separadas por coma y espacio)</label>
+                        <input id="categoria" class="form-control mb-3" placeholder="Dinner, Lunch, Breakfast..." required>
+                        <label for="imagen" class="form-label">URL de la imagen (opcional)</label>
+                        <input id="imagen" type="url" class="form-control mb-3">
+                        <label for="ingredientes" class="form-label">Ingredientes (uno por línea)</label>
+                        <textarea id="ingredientes" class="form-control mb-3" rows="3" required></textarea>
+                        <label for="instrucciones" class="form-label">Preparación (un paso por línea)</label>
+                        <textarea id="instrucciones" class="form-control mb-3" rows="3" required></textarea>
+                        <button id="guardar" type="submit" class="btn btn-success">Guardar</button>
+                        <button id="cancelar" type="button" class="btn btn-secondary">Cancelar</button>
+                    </form>
+                    <p id="mensaje" role="status" class="mt-3 mb-0"></p>
+                </div>
+            </section>
+            <section class="col-lg-8">
+                <div class="card p-3">
+                    <h2 class="h5">Catálogo de recetas</h2>
+                    <label for="filtro" class="form-label">Buscar receta</label>
+                    <input id="filtro" class="form-control mb-3" placeholder="Nombre de la receta">
+                    <p id="estado" role="status"></p>
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead><tr><th scope="col">Nombre</th><th scope="col">Categoría</th><th scope="col">Acciones</th></tr></thead>
+                            <tbody id="tablaRecetas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <section class="card p-3 mt-4">
+            <h2 class="h5">Usuarios registrados</h2>
+            <div><button id="consultarUsuarios" class="btn btn-primary">Consultar usuarios</button></div>
+            <p id="estadoUsuarios" role="status" class="mt-2"></p>
+            <div class="table-responsive">
+                <table class="table table-striped"><thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol</th></tr></thead><tbody id="tablaUsuarios"></tbody></table>
+            </div>
+        </section>
+    </main>
+    <footer class="text-center text-secondary small py-3">Recetario · DummyJSON</footer>
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
